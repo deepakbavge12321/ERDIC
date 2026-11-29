@@ -1,5 +1,6 @@
 import hashlib
 import json
+from collections.abc import Sequence
 from pathlib import Path
 from typing import TypedDict
 
@@ -36,7 +37,7 @@ def dataset() -> tuple[dict[str, list[Example]], str]:
     return splits, sha.hexdigest()
 
 
-def classification_metrics(expected: list[str], guesses: list[str]) -> dict:
+def classification_metrics(expected: Sequence[str], guesses: Sequence[str]) -> dict:
     confusion = {label: {candidate: 0 for candidate in LABELS} for label in LABELS}
     for label, guess in zip(expected, guesses, strict=True):
         confusion[label][guess] += 1

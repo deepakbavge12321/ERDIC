@@ -161,7 +161,7 @@ def test_ask_and_agent_return_honest_offline_refusal(api, database):
         assert data["retry_count"] == (2 if endpoint == "query" else 0)
         with session_scope(database[0]) as session:
             row = session.scalar(select(Answer).where(Answer.query_id == UUID(data["query_id"])))
-            assert row.meta["refused"] and row.meta["prompt_version"] == "generate_answer:v2"
+            assert row.meta["refused"] and row.meta["prompt_version"] == "generate_answer:v3"
     assert api.delete(f"/api/v1/documents/{doc['id']}").status_code == 204
 
 

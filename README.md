@@ -1,6 +1,6 @@
 # Enterprise Research & Decision Intelligence Copilot
 
-ERDIC searches enterprise documents and produces answers backed by verbatim citations. Its LangGraph workflow classifies and decomposes questions, retrieves and reranks evidence, and checks whether that evidence supports the answer. If the checks fail, the workflow retries within a fixed budget and then refuses.
+ERDIC searches enterprise documents and produces answers backed by verbatim citations. LangGraph orchestrates classification, decomposition, hybrid retrieval, reranking, and evidence verification. LangChain prompt chains handle the structured model calls. If the checks fail, the workflow retries within a fixed budget and then refuses.
 
 The benchmark pairs a dense-only, single-pass baseline with the full workflow over **56 evidence-annotated questions**. It records per-question outcomes, retrieval evidence, citation correctness, refusal behavior, latency, and whether repeated runs return the same answers and evidence.
 
@@ -72,9 +72,9 @@ python scripts/train_router.py
 python scripts/evaluate_router.py
 ```
 
-The [golden set](src/erdic/evaluation/data/golden.json) covers eight question types, including multi-document reasoning, calculations, and unanswerable questions. Each answerable item includes a reference answer and the exact supporting excerpts. The runner writes JSON, CSV, and Markdown with measured counts and reasons for unavailable metrics. Optional `judges` and `tracking` extras enable [RAGAS, DeepEval, and MLflow](docs/evaluation.md#external-judges-and-mlflow).
+The [golden set](src/erdic/evaluation/data/golden.json) covers eight question types, including multi-document reasoning, calculations, and unanswerable questions. Each answerable item includes a reference answer and the exact supporting excerpts. The runner writes JSON, CSV, and Markdown with scores for retrieval, answer correctness, and groundedness, including measured counts and reasons for unavailable metrics. Optional `judges` and `tracking` extras enable [RAGAS, DeepEval, and MLflow](docs/evaluation.md#external-judges-and-mlflow).
 
-The [router dataset](src/erdic/training/data/) includes 1,200 generated training examples across ten intents, separate generated validation and test templates, and 100 hand-authored held-out questions. The trainer supports Hugging Face Transformers with PEFT LoRA and CUDA QLoRA. [Training and evaluation details](docs/fine-tuning.md).
+The [router dataset](src/erdic/training/data/) includes 1,200 generated training examples across ten intents, separate generated validation and test templates, and 100 hand-authored held-out questions. The trainer supports Hugging Face Transformers with PEFT LoRA and 4-bit NF4 QLoRA on supported bitsandbytes devices. [Training and evaluation details](docs/fine-tuning.md).
 
 **Benchmark provenance.** The original README reported real-model RAG and adapter scores. The original datasets, adapters, and result files were absent from Git history. This checkout contains independently authored replacement fixtures. See [evaluation evidence and historical claims](docs/evaluation.md#historical-claims) and the [restoration audit](docs/restoration.md).
 

@@ -34,7 +34,10 @@ class CitationDraft(StrictModel):
 
 
 class Draft(StrictModel):
-    answer: str = Field(min_length=1, max_length=20000)
+    answer: str = Field(
+        min_length=1, max_length=20000,
+        description="Answer text including literal [1], [2], etc. for the corresponding citation entries.",
+    )
     citations: list[CitationDraft] = Field(max_length=20)
     confidence: float = Field(ge=0, le=1)
     caveats: list[str] = Field(max_length=8)
@@ -49,5 +52,6 @@ class Verification(StrictModel):
 class QualityJudgment(StrictModel):
     faithfulness: float = Field(ge=0, le=1)
     answer_relevance: float = Field(ge=0, le=1)
+    answer_correctness: float = Field(ge=0, le=1)
     hallucination_rate: float = Field(ge=0, le=1)
     reason: str

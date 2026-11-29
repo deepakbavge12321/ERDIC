@@ -36,7 +36,7 @@ Hybrid retrieval fuses ranked lists as `sum(normalized_weight / (k + rank))`. De
 
 ## Research workflow
 
-The twelve nodes cover understanding, classification, decomposition, strategy selection, retrieval, reranking, tool execution, generation, citation validation, evidence verification, reformulation, and finalization. The router tries the configured PEFT adapter, then the model classifier, then a deterministic heuristic. Complex questions can add up to four subqueries. A shared retry budget caps generation and retrieval loops.
+The twelve nodes cover understanding, classification, decomposition, strategy selection, retrieval, reranking, tool execution, generation, citation validation, evidence verification, reformulation, and finalization. LangChain chat templates and named runnables compose the prompts and call the configured model with a validated output schema. The router tries the configured PEFT adapter, then the model classifier, then a deterministic heuristic. Complex questions can add up to four subqueries. A shared retry budget caps generation and retrieval loops.
 
 The calculator accepts bounded numeric expressions through an AST allowlist. A separate metadata lookup supplies file titles, media types, and page counts. The citation validator checks every marker and its referenced chunk ID and quote. The agent then asks the model whether the cited evidence entails the claims. Audit records include the selected router, subqueries, stages, verification outcome, retries, generated answer, and provider-reported usage.
 

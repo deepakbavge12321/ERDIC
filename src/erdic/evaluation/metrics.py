@@ -27,6 +27,8 @@ def score(case: Case, response: ResearchResponse, judge: LLM) -> dict[str, Metri
     hits = response.evidence
     required = case.evidence
     relevant = [hit for hit in hits if any(matches(hit, item.source, item.quote) for item in required)]
+    relevant_ids = {hit.id for hit in relevant}
+    first_relevant_rank = next((rank for rank, hit in enumerate(hits, 1) if hit.id in relevant_ids), None)
     covered = sum(any(matches(hit, item.source, item.quote) for hit in hits) for item in required)
     by_chunk = {hit.id: hit for hit in hits}
     citation_correct = [
@@ -45,6 +47,9 @@ def score(case: Case, response: ResearchResponse, judge: LLM) -> dict[str, Metri
         if hits else Metric(None, "no evidence was returned"),
         "context_recall": Metric(covered / len(required), "fraction of required excerpts retrieved")
         if required else Metric(None, "no reference excerpts for an unanswerable question"),
+        "reciprocal_rank": Metric(
+            1 / first_relevant_rank if first_relevant_rank else 0.0, "reciprocal rank of the first annotated passage",
+        ) if required else Metric(None, "no reference excerpts for an unanswerable question"),
         "citation_correctness": Metric(sum(citation_correct) / len(citation_correct), "verbatim and relevant to annotated evidence")
         if citation_correct else Metric(None, "no citations were returned"),
         "refusal_correctness": refusal,
@@ -54,7 +59,7 @@ def score(case: Case, response: ResearchResponse, judge: LLM) -> dict[str, Metri
         "output_tokens": Metric(response.token_usage.get("output"), "provider-reported output tokens" if "output" in response.token_usage
                                 else "provider did not report output tokens"),
     }
-    keys = ("faithfulness", "answer_relevance", "hallucination_rate")
+    keys = ("faithfulness", "answer_relevance", "hallucination_rate", "answer_correctness")
     reason = ""
     if response.refused:
         reason = "no answer to judge"
@@ -63,7 +68,7 @@ def score(case: Case, response: ResearchResponse, judge: LLM) -> dict[str, Metri
     else:
         try:
             output = run_prompt(
-                judge, "judge_quality:v1", QualityJudgment, question=case.question,
+                judge, "judge_quality:v2", QualityJudgment, question=case.question,
                 reference=case.answer, answer=response.final_answer, evidence=[hit.content for hit in hits],
             )
         except ProviderError:
@@ -72,6 +77,8 @@ def score(case: Case, response: ResearchResponse, judge: LLM) -> dict[str, Metri
             measures.update({key: Metric(getattr(output, key), output.reason) for key in keys})
     if reason:
         measures.update({key: Metric(None, reason) for key in keys})
+    if case.answer is None:
+        measures["answer_correctness"] = Metric(None, "no reference answer for this question")
     return measures
 
 

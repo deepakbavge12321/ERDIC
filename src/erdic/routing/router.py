@@ -1,3 +1,4 @@
+import json
 import logging
 import re
 from functools import lru_cache
@@ -8,6 +9,7 @@ from erdic.core.errors import ProviderError
 from erdic.generation.contracts import Classification, QueryType
 from erdic.generation.prompts import run_prompt
 from erdic.llm.providers import LLM
+from erdic.routing.quantization import nf4_configuration
 
 LABELS = get_args(QueryType)
 log = logging.getLogger(__name__)
@@ -42,20 +44,39 @@ def load_adapter(path: Path):
     if not (path / "adapter_config.json").is_file():
         raise ProviderError("router adapter directory has no adapter_config.json")
     tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    config = path / "quantization_config.json"
+    quantized = config.is_file()
+    options = {}
+    if quantized:
+        options = {
+            "quantization_config": nf4_configuration(device, json.loads(config.read_text(encoding="utf-8"))),
+            "device_map": {"": 0 if device == "cuda" else "cpu"},
+        }
     model = AutoPeftModelForSequenceClassification.from_pretrained(
         path, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)),
         label2id={label: index for index, label in enumerate(LABELS)},
+        pad_token_id=tokenizer.pad_token_id, **options,
     )
-    return tokenizer, model.to("cuda" if torch.cuda.is_available() else "cpu").eval()
+    return tokenizer, (model if quantized else model.to(device)).eval()
 
 
 def adapter_predict(path: Path, question: str) -> QueryType:
+    return adapter_predict_many(path, [question])[0]
+
+
+def adapter_predict_many(path: Path, questions: list[str]) -> list[QueryType]:
     tokenizer, model = load_adapter(path.resolve())
     import torch
 
-    inputs = tokenizer(question, return_tensors="pt", truncation=True, max_length=192).to(model.device)
+    predictions: list[QueryType] = []
     with torch.inference_mode():
-        return LABELS[int(model(**inputs).logits.argmax(dim=-1).item())]
+        for start in range(0, len(questions), 16):
+            inputs = tokenizer(
+                questions[start:start + 16], return_tensors="pt", padding=True, truncation=True, max_length=192,
+            ).to(model.device)
+            predictions.extend(LABELS[index] for index in model(**inputs).logits.argmax(dim=-1).tolist())
+    return predictions
 
 
 def classify(question: str, model: LLM, adapter: Path | None) -> tuple[QueryType, str]:

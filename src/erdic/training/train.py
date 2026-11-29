@@ -8,6 +8,7 @@ from typing import Any
 
 from erdic.core.config import get_settings
 from erdic.core.tracking import track
+from erdic.routing.quantization import nf4_configuration
 from erdic.routing.router import LABELS
 from erdic.training.dataset import Example, classification_metrics, dataset
 
@@ -41,7 +42,6 @@ def train(args: argparse.Namespace) -> None:
     from transformers import (
         AutoModelForSequenceClassification,
         AutoTokenizer,
-        BitsAndBytesConfig,
         DataCollatorWithPadding,
         Trainer,
         TrainingArguments,
@@ -57,29 +57,36 @@ def train(args: argparse.Namespace) -> None:
     torch.set_num_threads(args.threads)
     set_seed(args.seed)
     cuda = torch.cuda.is_available()
-    available = cuda and importlib.util.find_spec("bitsandbytes") is not None
-    quantized = args.mode == "qlora" or (args.mode == "auto" and available)
+    available = importlib.util.find_spec("bitsandbytes") is not None
+    quantized = args.mode == "qlora" or (args.mode == "auto" and cuda and available)
     if quantized and not available:
-        raise SystemExit("QLoRA requires CUDA and the erdic[qlora] extra")
-    dtype = torch.bfloat16 if cuda and torch.cuda.is_bf16_supported() else torch.float16
+        raise SystemExit("QLoRA requires the erdic[qlora] extra and a supported bitsandbytes device")
+    device = "cuda" if cuda else "cpu"
     tokenizer = AutoTokenizer.from_pretrained(args.model, revision=args.revision)
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
-    model_options = {
+    model_options: dict[str, Any] = {
         "num_labels": len(LABELS), "id2label": dict(enumerate(LABELS)),
         "label2id": {label: idx for idx, label in enumerate(LABELS)},
         "pad_token_id": tokenizer.pad_token_id, "revision": args.revision,
     }
+    quantization = None
+    quantized_layers = 0
     if quantized:
+        quantization = nf4_configuration(device)
         model_options.update(
-            quantization_config=BitsAndBytesConfig(
-                load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
-                bnb_4bit_compute_dtype=dtype,
-            ),
-            device_map={"": 0},
+            quantization_config=quantization,
+            device_map={"": 0 if cuda else "cpu"},
         )
     model = AutoModelForSequenceClassification.from_pretrained(args.model, **model_options)
     if quantized:
+        from bitsandbytes.nn import Linear4bit
+
+        quantized_layers = sum(
+            isinstance(layer, Linear4bit) and layer.weight.quant_state is not None for layer in model.modules()
+        )
+        if not quantized_layers:
+            raise RuntimeError("bitsandbytes did not produce any quantized NF4 layers")
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
     model = get_peft_model(model, LoraConfig(
         r=args.rank, lora_alpha=args.rank * 2, lora_dropout=0.05, target_modules="all-linear",
@@ -102,6 +109,7 @@ def train(args: argparse.Namespace) -> None:
             per_device_train_batch_size=args.batch_size, per_device_eval_batch_size=args.batch_size * 2,
             learning_rate=args.learning_rate, seed=args.seed, data_seed=args.seed, eval_strategy="no",
             save_strategy="no", report_to=[], logging_strategy="epoch", dataloader_pin_memory=cuda,
+            use_cpu=quantized and not cuda,
         ),
     )
     trainer.train()
@@ -112,11 +120,23 @@ def train(args: argparse.Namespace) -> None:
     adapter_dir = output / "adapter"
     trainer.save_model(str(adapter_dir))
     tokenizer.save_pretrained(str(adapter_dir))
+    backend: dict[str, Any] = {
+        "mode": "qlora" if quantized else "lora", "device": str(trainer.args.device),
+        "torch": torch.__version__, "transformers": version("transformers"), "peft": version("peft"),
+    }
+    quantization_path = adapter_dir / "quantization_config.json"
+    if quantization is not None:
+        quantization.to_json_file(str(quantization_path))
+        backend.update({
+            "bitsandbytes": version("bitsandbytes"), "quantized_layers": quantized_layers,
+            "quantization": quantization.to_diff_dict(),
+        })
+    else:
+        quantization_path.unlink(missing_ok=True)
     manifest = {
         "model": args.model,
         "revision": args.revision or getattr(model.config, "_commit_hash", None),
-        "backend": {"mode": "qlora" if quantized else "lora", "device": "cuda" if cuda else "cpu",
-                    "torch": torch.__version__, "transformers": version("transformers"), "peft": version("peft")},
+        "backend": backend,
         "hyperparameters": {"epochs": args.epochs, "learning_rate": args.learning_rate, "seed": args.seed,
                             "rank": args.rank, "batch_size": args.batch_size, "max_steps": args.max_steps},
         "parameters": {"trainable": params[0], "total": params[1]},

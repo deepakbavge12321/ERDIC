@@ -60,8 +60,13 @@ class Model:
             system += "\nReturn only JSON matching this schema: " + json.dumps(schema, ensure_ascii=False)
         messages = [{"role": "system", "content": system}, {"role": "user", "content": payload}]
         if provider == "huggingface":
+            decoding_schema = schema
+            if settings.llm_structured_mode == "prompt":
+                decoding_schema = None
+            elif schema and settings.llm_structured_mode == "json_object":
+                decoding_schema = {"type": "object"}
             try:
-                completion = generate_local(settings.llm_model, messages, settings.llm_max_tokens)
+                completion = generate_local(settings.llm_model, messages, settings.llm_max_tokens, decoding_schema)
             except (ImportError, OSError, RuntimeError, ValueError) as exc:
                 raise ProviderError("local model could not complete the request") from exc
         else:
@@ -112,7 +117,7 @@ class Model:
                                     if isinstance(count, int) and count >= 0})
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=2)
 def local_model(name: str):
     try:
         import torch
@@ -123,7 +128,19 @@ def local_model(name: str):
     return AutoTokenizer.from_pretrained(name), AutoModelForCausalLM.from_pretrained(name).to(device).eval()
 
 
-def generate_local(name: str, messages: list[dict[str, str]], max_tokens: int) -> Completion:
+@lru_cache(maxsize=2)
+def local_token_enforcer(name: str):
+    from lmformatenforcer.integrations.transformers import (
+        build_token_enforcer_tokenizer_data,
+    )
+
+    tokenizer, _ = local_model(name)
+    return build_token_enforcer_tokenizer_data(tokenizer)
+
+
+def generate_local(
+    name: str, messages: list[dict[str, str]], max_tokens: int, decoding_schema: dict[str, Any] | None = None,
+) -> Completion:
     import torch
 
     tokenizer, model = local_model(name)
@@ -134,6 +151,16 @@ def generate_local(name: str, messages: list[dict[str, str]], max_tokens: int) -
             text = "\n\n".join(message["content"] for message in messages)
         inputs = tokenizer(text, return_tensors="pt", add_special_tokens=not bool(tokenizer.chat_template)).to(model.device)
         count = inputs.input_ids.shape[-1]
+        options = {}
+        if decoding_schema is not None:
+            from lmformatenforcer import JsonSchemaParser
+            from lmformatenforcer.integrations.transformers import (
+                build_transformers_prefix_allowed_tokens_fn,
+            )
+
+            options["prefix_allowed_tokens_fn"] = build_transformers_prefix_allowed_tokens_fn(
+                local_token_enforcer(name), JsonSchemaParser(decoding_schema),
+            )
         output = model.generate(**inputs, max_new_tokens=max_tokens, do_sample=False,
-                                pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id)[0][count:]
+                                pad_token_id=tokenizer.pad_token_id or tokenizer.eos_token_id, **options)[0][count:]
         return Completion(tokenizer.decode(output, skip_special_tokens=True), {"input": count, "output": len(output)})

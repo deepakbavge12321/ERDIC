@@ -5,7 +5,7 @@ from typing import Any
 
 from erdic.core.config import get_settings
 from erdic.core.tracking import track
-from erdic.routing.router import adapter_predict, heuristic
+from erdic.routing.router import adapter_predict_many, heuristic
 from erdic.training.dataset import classification_metrics, dataset
 from erdic.training.train import write_json
 
@@ -29,7 +29,7 @@ def main() -> None:
         labels = [row["label"] for row in splits[split]]
         outcomes = {"heuristic": classification_metrics(labels, [heuristic(question) for question in questions])}
         if not args.heuristic_only:
-            outcomes["adapter"] = classification_metrics(labels, [adapter_predict(adapter_dir, q) for q in questions])
+            outcomes["adapter"] = classification_metrics(labels, adapter_predict_many(adapter_dir, questions))
         result["splits"][split] = outcomes
         for name, values in outcomes.items():
             print(f"{split} {name} | n={values['count']} | accuracy={values['accuracy']:.4f} | "

@@ -9,7 +9,7 @@ description = "Enterprise research and decision intelligence over cited document
 requires-python = ">=3.11,<3.14"
 dependencies = [
   "alembic>=1.14,<2", "fastapi>=0.121,<1", "httpx>=0.28,<1",
-  "langgraph>=1.0,<2", "pgvector>=0.4,<1", "prometheus-client>=0.21,<1",
+  "langchain-core>=1.0,<2", "langgraph>=1.0,<2", "pgvector>=0.4,<1", "prometheus-client>=0.21,<1",
   "psycopg[binary]>=3.2,<4", "pydantic-settings>=2.7,<3", "pypdf>=5,<7",
   "python-multipart>=0.0.22,<1", "sqlalchemy>=2.0,<2.1", "uvicorn>=0.34,<1",
 ]
@@ -17,10 +17,10 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1", "mypy>=1.15,<2"]
 embeddings = ["sentence-transformers>=5,<6"]
-llm = ["transformers>=4.51,<5", "torch>=2.6,<3"]
+llm = ["transformers>=4.51,<5", "torch>=2.6,<3", "lm-format-enforcer>=0.11,<1"]
 training = ["transformers>=4.51,<5", "torch>=2.6,<3", "peft>=0.15,<0.19",
   "accelerate>=1.5,<2", "mlflow>=3.5,<4"]
-qlora = ["bitsandbytes>=0.45,<1"]
+qlora = ["bitsandbytes>=0.48.1,<1"]
 tracking = ["mlflow>=3.5,<4"]
 judges = ["ragas>=0.4.3,<0.5", "deepeval>=3.9,<4", "openai>=1.90,<3"]
 frontend = ["streamlit>=1.42,<2"]

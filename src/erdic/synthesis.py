@@ -21,7 +21,7 @@ from erdic.schemas.research import (
 )
 
 REFUSAL = "I couldn't verify an answer from the available evidence."
-GENERATION_PROMPT = "generate_answer:v2"
+GENERATION_PROMPT = "generate_answer:v3"
 INLINE_CITATION = re.compile(r"\[([1-9]\d*)\]")
 
 

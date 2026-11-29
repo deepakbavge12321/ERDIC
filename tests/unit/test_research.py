@@ -10,6 +10,9 @@ from erdic.agents.workflow import research
 from erdic.core.config import JudgeSettings, Settings, postgres_url
 from erdic.core.errors import ProviderError
 from erdic.embeddings.providers import FakeEmbeddings
+from erdic.evaluation.dataset import Case, RequiredEvidence
+from erdic.evaluation.external import ExternalJudges
+from erdic.evaluation.metrics import score
 from erdic.generation.contracts import (
     Classification,
     Draft,
@@ -17,7 +20,12 @@ from erdic.generation.contracts import (
     Verification,
 )
 from erdic.retrieval.service import reciprocal_rank_fusion
-from erdic.schemas.research import Hit, ResearchRequest, SearchResponse
+from erdic.schemas.research import (
+    Hit,
+    ResearchRequest,
+    ResearchResponse,
+    SearchResponse,
+)
 from erdic.synthesis import validate_citations
 from erdic.tools.calculator import calculate, question_calculation
 
@@ -40,6 +48,58 @@ def test_config_and_embeddings():
     vec = FakeEmbeddings().embed_query("a")
     assert len(vec) == 1024 and math.isclose(sum(x * x for x in vec), 1.0)
     assert FakeEmbeddings().embed_documents(["a", "b"])[0] == vec
+
+
+def test_external_judges_score_delivered_answers_and_handle_refusal(monkeypatch):
+    monkeypatch.setenv("DEEPEVAL_TELEMETRY_OPT_OUT", "YES")
+    monkeypatch.setenv("RAGAS_DO_NOT_TRACK", "true")
+    pytest.importorskip("ragas")
+    pytest.importorskip("deepeval")
+    from erdic.llm.providers import Model
+
+    passage = hit()
+    case = Case(
+        id="case", type="temporal", question="What is the notice period?", answer="Sixty calendar days.",
+        evidence=[RequiredEvidence(source=passage.document_title, quote=passage.content)],
+    )
+    response = ResearchResponse(
+        question=case.question, final_answer="Sixty calendar days [1].", citations=[], confidence=1, caveats=[],
+        refused=False, retry_count=0, workflow={}, tool_results=[], evidence=[passage], token_usage={},
+        prompt_version="generate_answer:v3", duration_ms=1,
+    )
+    fact = {"statement": case.answer, "reason": "fixture support"}
+    outputs = {
+        "ContextPrecisionOutput": {"reason": "fixture support", "verdict": 1},
+        "ContextRecallOutput": {"classifications": [{**fact, "attributed": 1}]},
+        "StatementGeneratorOutput": {"statements": [case.answer]},
+        "NLIStatementOutput": {"statements": [{**fact, "verdict": 1}]},
+        "Truths": {"truths": [case.answer]},
+        "Claims": {"claims": [case.answer]},
+        "Statements": {"statements": [case.answer]},
+        "Verdicts": {"verdicts": [{"verdict": "yes"}]},
+        "FaithfulnessScoreReason": {"reason": "fixture support"},
+        "AnswerRelevancyScoreReason": {"reason": "fixture support"},
+        "ReasonScore": {"reason": "fixture support", "score": 10},
+        "QualityJudgment": {
+            "faithfulness": 1, "answer_relevance": 1, "answer_correctness": 1,
+            "hallucination_rate": 0, "reason": "fixture support",
+        },
+    }
+
+    def structured(model, system, prompt, schema):
+        return schema.model_validate(outputs[schema.__name__])
+
+    monkeypatch.setattr(Model, "generate_structured", structured)
+    judge_config = Settings(_env_file=None, llm_provider="huggingface", llm_model="fixture")
+    judges = ExternalJudges(judge_config)
+    measures = judges.score(case, response)
+    assert set(measures) == set(judges.metric_names)
+    for metric in measures.values():
+        assert metric.value == pytest.approx(1.0), metric.reason
+    assert score(case, response, Model(judge_config))["answer_correctness"].value == 1
+    refused = judges.score(case, response.model_copy(update={"refused": True}))
+    assert refused["ragas_annotated_evidence_recall"].value == 1
+    assert refused["deepeval_answer_correctness"].value is None
 
 
 def test_rrf_rewards_consensus_and_keeps_raw_scores():

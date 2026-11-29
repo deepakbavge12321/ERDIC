@@ -33,8 +33,9 @@ from erdic.synthesis import single_pass
 
 CONFIGURATIONS = ("baseline", "improved")
 MEASURES = (
-    "context_precision", "context_recall", "citation_correctness", "refusal_correctness",
+    "context_precision", "context_recall", "reciprocal_rank", "citation_correctness", "refusal_correctness",
     "latency_ms", "input_tokens", "output_tokens", "faithfulness", "answer_relevance", "hallucination_rate",
+    "answer_correctness",
 )
 
 
@@ -140,9 +141,7 @@ def run(
                         record["failure"] = {"code": exc.code, "message": str(exc)}
                     records[configuration].append(record)
         session.rollback()
-    configured_metrics = MEASURES + (
-        ("ragas_faithfulness", "deepeval_faithfulness", "deepeval_answer_relevance") if external else ()
-    )
+    configured_metrics = MEASURES + (external.metric_names if external else ())
     summaries = {name: summarize(rows, configured_metrics) for name, rows in records.items()}
     deltas = {}
     for metric, baseline in summaries["baseline"].items():
@@ -188,10 +187,15 @@ def write_reports(result: dict[str, Any], output: Path) -> list[Path]:
         "# ERDIC evaluation", "",
         f"Dataset `{ctx['dataset']}` · {ctx['cases']} questions · {ctx['repeat']} run(s) per configuration.",
         f"Generation `{ctx['provider']}` · Judge `{ctx['judge_provider']}` · Embedding `{ctx['embedding']}`.",
+        f"Reranker `{ctx['reranker_model'] or ctx['reranker']}`.",
         f"Dataset SHA-256 `{ctx['dataset_sha256']}`.", "",
     ]
-    if ctx["provider"] == "fake" or ctx["judge_provider"] == "fake" or ctx["embedding"] == "fake":
-        report += ["**Offline smoke configuration. Fake providers are unsuitable for judging model quality.**", ""]
+    if ctx["embedding"] == "fake":
+        report += ["**Hash embeddings are active. Retrieval scores are for smoke testing.**", ""]
+    if ctx["provider"] == "fake":
+        report += ["**The fake generator refuses every question. Use this run for retrieval and workflow checks.**", ""]
+    elif ctx["judge_provider"] == "fake":
+        report += ["**A real judge was unavailable. Judge-based answer quality scores are omitted.**", ""]
     report += ["| Metric | Baseline mean (n/N) | Improved mean (n/N) |", "|---|---:|---:|"]
     all_metrics = result["configurations"]["baseline"]["summary"]
     for metric in all_metrics:
@@ -223,11 +227,7 @@ def main() -> None:
     settings = get_settings()
     judge = JudgeSettings().apply(settings)
     external = ExternalJudges(judge) if args.external_judges else None
-    try:
-        result = run(settings, judge, args.dataset, args.repeat, args.limit, external)
-    finally:
-        if external:
-            external.close()
+    result = run(settings, judge, args.dataset, args.repeat, args.limit, external)
     paths = write_reports(result, args.output_dir)
     metrics = {}
     for config, values in result["configurations"].items():
