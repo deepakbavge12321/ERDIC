@@ -19,8 +19,8 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from erdic_ui.common import connection_sidebar
-from erdic_ui.views import chat
+from erdic_ui.views import render_chat
 
 st.set_page_config(page_title="ERDIC Research", page_icon="📚", layout="wide")
 
-chat.render(connection_sidebar())
+render_chat(connection_sidebar())

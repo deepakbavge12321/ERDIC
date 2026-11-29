@@ -1,0 +1,402 @@
+[
+  {
+    "question": "Whose signature appears on the Horizon lease?",
+    "label": "factual"
+  },
+  {
+    "question": "Identify the signatory listed beside the 2024 covenant.",
+    "label": "factual"
+  },
+  {
+    "question": "Which carrier delivered the March shipment?",
+    "label": "factual"
+  },
+  {
+    "question": "Look up the project code assigned to Aspen.",
+    "label": "factual"
+  },
+  {
+    "question": "Where did the inspection take place?",
+    "label": "factual"
+  },
+  {
+    "question": "Give the stated warranty amount for series K.",
+    "label": "factual"
+  },
+  {
+    "question": "Name the cited regulator for the license.",
+    "label": "factual"
+  },
+  {
+    "question": "Which subsidiary is the sole tenant?",
+    "label": "factual"
+  },
+  {
+    "question": "Which department received invoice A-427?",
+    "label": "factual"
+  },
+  {
+    "question": "Indicate the contractually designated service desk.",
+    "label": "factual"
+  },
+  {
+    "question": "Which records count as customer-controlled under this charter?",
+    "label": "definition"
+  },
+  {
+    "question": "What's a privileged identity in the IAM glossary?",
+    "label": "definition"
+  },
+  {
+    "question": "Clarify the term conditional acceptance.",
+    "label": "definition"
+  },
+  {
+    "question": "How does the charter use the term operational materiality?",
+    "label": "definition"
+  },
+  {
+    "question": "What's included under noncash consideration?",
+    "label": "definition"
+  },
+  {
+    "question": "What do they call an unmitigated exposure?",
+    "label": "definition"
+  },
+  {
+    "question": "Explain the meaning of pooled tenancy.",
+    "label": "definition"
+  },
+  {
+    "question": "What does P1 denote in the incident matrix?",
+    "label": "definition"
+  },
+  {
+    "question": "Interpret the phrase best-effort backup.",
+    "label": "definition"
+  },
+  {
+    "question": "How is recovery time objective defined internally?",
+    "label": "definition"
+  },
+  {
+    "question": "Do North and South use equivalent customs rules?",
+    "label": "comparison"
+  },
+  {
+    "question": "Show how preferential and standard terms diverge.",
+    "label": "comparison"
+  },
+  {
+    "question": "Set the two prototype acceptance criteria side by side.",
+    "label": "comparison"
+  },
+  {
+    "question": "Where do the API and browser uptime promises diverge?",
+    "label": "comparison"
+  },
+  {
+    "question": "Is the July policy stricter than the April version?",
+    "label": "comparison"
+  },
+  {
+    "question": "What is unique to the older audit mandate?",
+    "label": "comparison"
+  },
+  {
+    "question": "Show the relative coverage of the Silver and Gold plans.",
+    "label": "comparison"
+  },
+  {
+    "question": "Does EMEA receive the same credit as APAC?",
+    "label": "comparison"
+  },
+  {
+    "question": "Which of the two contracts offers broader indemnity?",
+    "label": "comparison"
+  },
+  {
+    "question": "Delineate the differences in our domestic and international terms.",
+    "label": "comparison"
+  },
+  {
+    "question": "Provide a histogram of ticket severity by office.",
+    "label": "aggregation"
+  },
+  {
+    "question": "Give the consolidated tally of notices received in Q2.",
+    "label": "aggregation"
+  },
+  {
+    "question": "Enumerate every office cited in the remediation log.",
+    "label": "aggregation"
+  },
+  {
+    "question": "Which facilities show up anywhere in the yearbook?",
+    "label": "aggregation"
+  },
+  {
+    "question": "Produce counts of permits bucketed by permit type.",
+    "label": "aggregation"
+  },
+  {
+    "question": "Compile a roster of all exceptions submitted in August.",
+    "label": "aggregation"
+  },
+  {
+    "question": "Give the company-wide headcount across divisions.",
+    "label": "aggregation"
+  },
+  {
+    "question": "Summarize case volumes across channels in a single number.",
+    "label": "aggregation"
+  },
+  {
+    "question": "Total the class sizes across all cohorts.",
+    "label": "aggregation"
+  },
+  {
+    "question": "Find the median shipment age across the listed depots.",
+    "label": "aggregation"
+  },
+  {
+    "question": "Apply a 6% rebate to a 1750 rupee charge.",
+    "label": "calculation"
+  },
+  {
+    "question": "Take the 365-day retention figure and convert that to weeks.",
+    "label": "calculation"
+  },
+  {
+    "question": "Compute the margin using 225 of sales and 150 of costs.",
+    "label": "calculation"
+  },
+  {
+    "question": "Add twelve licensing charges of 17.50 each.",
+    "label": "calculation"
+  },
+  {
+    "question": "What is the remaining allowance if 36 of 120 has been spent?",
+    "label": "calculation"
+  },
+  {
+    "question": "Work out the absolute change from a base of 112 to 97.",
+    "label": "calculation"
+  },
+  {
+    "question": "A 3:1 split divides 64 seats. Size the larger group.",
+    "label": "calculation"
+  },
+  {
+    "question": "Figure out the tax-inclusive value of 240 at a rate of 18%.",
+    "label": "calculation"
+  },
+  {
+    "question": "A deposit covers two-thirds of 405. What balance remains?",
+    "label": "calculation"
+  },
+  {
+    "question": "Normalize the two-hour resolution target to minutes.",
+    "label": "calculation"
+  },
+  {
+    "question": "On which day does the emergency rule lapse?",
+    "label": "temporal"
+  },
+  {
+    "question": "Give the effective quarter for the amended repayment term.",
+    "label": "temporal"
+  },
+  {
+    "question": "What is the filing cutoff for appeals?",
+    "label": "temporal"
+  },
+  {
+    "question": "At what hour does overnight triage begin?",
+    "label": "temporal"
+  },
+  {
+    "question": "What's the interval between credential rotations?",
+    "label": "temporal"
+  },
+  {
+    "question": "Tell me the implementation date reflected in the circular.",
+    "label": "temporal"
+  },
+  {
+    "question": "For how much time are sealed bids valid?",
+    "label": "temporal"
+  },
+  {
+    "question": "Name the month in which the grace period ends.",
+    "label": "temporal"
+  },
+  {
+    "question": "What is the filing window following a breach?",
+    "label": "temporal"
+  },
+  {
+    "question": "At what point can the standby contract renew?",
+    "label": "temporal"
+  },
+  {
+    "question": "Outline the handoff from reception to the hazardous goods team.",
+    "label": "procedural"
+  },
+  {
+    "question": "Draft the order of operations for opening an appeal.",
+    "label": "procedural"
+  },
+  {
+    "question": "Guide a supervisor through revoking a badge.",
+    "label": "procedural"
+  },
+  {
+    "question": "Which actions precede making a privacy correction?",
+    "label": "procedural"
+  },
+  {
+    "question": "Sequence the actions used to authorize an override.",
+    "label": "procedural"
+  },
+  {
+    "question": "Give me a play-by-play for replacing a broken scanner.",
+    "label": "procedural"
+  },
+  {
+    "question": "What would an operator do to reopen a failed batch?",
+    "label": "procedural"
+  },
+  {
+    "question": "Outline the required onboarding actions in order.",
+    "label": "procedural"
+  },
+  {
+    "question": "How do teams initiate vendor offboarding?",
+    "label": "procedural"
+  },
+  {
+    "question": "Describe how to acknowledge and close a compliance task.",
+    "label": "procedural"
+  },
+  {
+    "question": "Map the order's SKU to its tariff class and infer the duty category.",
+    "label": "multi_hop"
+  },
+  {
+    "question": "Identify Maria's region from the staff directory, then apply that region's escalation rules.",
+    "label": "multi_hop"
+  },
+  {
+    "question": "Does the server in the topology table qualify for the exemption defined in the charter?",
+    "label": "multi_hop"
+  },
+  {
+    "question": "Match the shipment's carrier to its service tier and find the promised transit window.",
+    "label": "multi_hop"
+  },
+  {
+    "question": "Find the responsible party via the site code and apply the incident policy for that party.",
+    "label": "multi_hop"
+  },
+  {
+    "question": "Use the entity registry to identify the acquirer, then locate its obligations in the merger agreement.",
+    "label": "multi_hop"
+  },
+  {
+    "question": "Apply the rules for the business unit identified by line 14 of the license.",
+    "label": "multi_hop"
+  },
+  {
+    "question": "Decide if the invoice is late after applying the holiday calendar to the contractual payment period.",
+    "label": "multi_hop"
+  },
+  {
+    "question": "Find Juno's access tier in the matrix and infer whether an external approver is needed.",
+    "label": "multi_hop"
+  },
+  {
+    "question": "Trace the retention end date from the closure record and the policy for the assigned category.",
+    "label": "multi_hop"
+  },
+  {
+    "question": "Does the warranty PDF have an embedded creation timestamp?",
+    "label": "metadata"
+  },
+  {
+    "question": "Is the incident handbook an uploaded PDF or a Markdown file?",
+    "label": "metadata"
+  },
+  {
+    "question": "Read me the stored title of the first attachment.",
+    "label": "metadata"
+  },
+  {
+    "question": "Give the author field from the handbook properties.",
+    "label": "metadata"
+  },
+  {
+    "question": "Return the MIME type of the inventory upload.",
+    "label": "metadata"
+  },
+  {
+    "question": "What original filename did the licensing memo use?",
+    "label": "metadata"
+  },
+  {
+    "question": "How large is the safety bulletin attachment in bytes?",
+    "label": "metadata"
+  },
+  {
+    "question": "Count the pages in the February manual.",
+    "label": "metadata"
+  },
+  {
+    "question": "Show when the revised annex was uploaded to the system.",
+    "label": "metadata"
+  },
+  {
+    "question": "Which files were attached as plain text?",
+    "label": "metadata"
+  },
+  {
+    "question": "Sing a five-line nursery rhyme for me.",
+    "label": "out_of_scope"
+  },
+  {
+    "question": "Draw a dragon flying over the Thames.",
+    "label": "out_of_scope"
+  },
+  {
+    "question": "Place a restaurant booking for tonight.",
+    "label": "out_of_scope"
+  },
+  {
+    "question": "Turn on my bedroom lights.",
+    "label": "out_of_scope"
+  },
+  {
+    "question": "Recommend numbers for Sunday's lottery.",
+    "label": "out_of_scope"
+  },
+  {
+    "question": "Send my neighbor a birthday greeting.",
+    "label": "out_of_scope"
+  },
+  {
+    "question": "Find a live stream of the Mars sunrise.",
+    "label": "out_of_scope"
+  },
+  {
+    "question": "Order a replacement guitar online.",
+    "label": "out_of_scope"
+  },
+  {
+    "question": "Pretend to be my cat and meow.",
+    "label": "out_of_scope"
+  },
+  {
+    "question": "Tell me tomorrow's temperature in Cork.",
+    "label": "out_of_scope"
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "version": "restoration-v1",
+  "topics": [
+    "supplier contracts",
+    "canary releases",
+    "expense claims",
+    "incident alerts",
+    "inventory receipts",
+    "product defects",
+    "security reviews",
+    "vendor onboarding",
+    "monthly credits",
+    "privacy requests",
+    "support tickets",
+    "backup restores",
+    "invoices",
+    "fulfillment delays",
+    "software renewals",
+    "equipment orders",
+    "access requests",
+    "quality audits",
+    "inspection reports",
+    "travel claims",
+    "capacity plans",
+    "cloud costs",
+    "training budgets",
+    "shipment notices"
+  ],
+  "templates": {
+    "factual": [
+      "Who is responsible for {topic}?",
+      "Name the person assigned to {topic}.",
+      "Which team owns {topic}?",
+      "Identify the approver for {topic}.",
+      "Which region handles {topic}?",
+      "State the assigned contact for {topic}.",
+      "Who signed off on {topic}?"
+    ],
+    "definition": [
+      "What is meant by {topic}?",
+      "Define {topic} as used in this policy.",
+      "How is the term {topic} defined?",
+      "What qualifies as {topic}?",
+      "Explain the meaning of {topic}.",
+      "Which definition applies to {topic}?",
+      "What do the guidelines mean by {topic}?"
+    ],
+    "comparison": [
+      "Compare last year's rules for {topic} with today's rules.",
+      "What are the differences between US and EU rules for {topic}?",
+      "How does the revised policy on {topic} differ from the prior one?",
+      "Contrast standard and expedited handling of {topic}.",
+      "Describe distinctions between two approaches to {topic}.",
+      "Which requirements changed between versions of the rules on {topic}?",
+      "What separates the two tiers of {topic}?"
+    ],
+    "aggregation": [
+      "Count all records about {topic} in the reporting period.",
+      "What was the total number of entries for {topic}?",
+      "List all occurrences of {topic} recorded in the report.",
+      "Summarize the total by region for {topic}.",
+      "Group the {topic} entries by status and give the count for each.",
+      "How many {topic} records did we receive across offices?",
+      "Give me the monthly breakdown of {topic} across the portfolio."
+    ],
+    "calculation": [
+      "For {topic}, calculate 120 * 0.25.",
+      "If {topic} costs 400 and drops by 75, what is the difference?",
+      "Divide 150 by 12 for the per-unit amount on {topic}.",
+      "Compute the 15% discount on the 200 budget for {topic}.",
+      "Evaluate (80 + 14) / 2 for {topic}.",
+      "If rates for {topic} move from 50 to 80, what is the percentage increase?",
+      "A charge of 90 applies six times to {topic}. What is the cost including a credit of 11?"
+    ],
+    "temporal": [
+      "When does the next update about {topic} take effect?",
+      "What is the deadline for {topic}?",
+      "What's the expected timeline for {topic}?",
+      "How long do we keep records for {topic}?",
+      "What date does the policy on {topic} expire?",
+      "Until when may the old rules for {topic} be used?",
+      "How soon must we notify the owner of {topic}?"
+    ],
+    "procedural": [
+      "How do I submit a request about {topic}?",
+      "What steps do we take to escalate {topic}?",
+      "Describe the operating procedure for {topic}.",
+      "Walk me through creating a record for {topic}.",
+      "What should I do first to resolve {topic}?",
+      "Provide a checklist for closing an issue about {topic}.",
+      "Give the workflow for filing and approving a case concerning {topic}."
+    ],
+    "multi_hop": [
+      "Using both the handbook and the ledger, does the exception for {topic} apply to this charge?",
+      "Join the ownership table to the escalation policy to identify who must act on {topic}.",
+      "Use the glossary to classify {topic}, then apply the matching response requirements.",
+      "Taken together, do the signed terms and privacy controls allow external sharing for {topic}?",
+      "Use the permissions and retention rules to decide how to archive {topic}.",
+      "Given the cutoff in the policy and the date in the report, does the grace period cover {topic}?",
+      "Given its category in the register, apply the handbook rule to {topic}."
+    ],
+    "metadata": [
+      "What is the page count of the report on {topic}?",
+      "Which documents cover {topic}?",
+      "What file type is the report on {topic}?",
+      "Return the document title for the uploaded guide to {topic}.",
+      "Which uploaded files mention {topic}?",
+      "How many pages does the {topic} handbook have?",
+      "Who is listed as the author in the PDF properties for {topic}?"
+    ],
+    "out_of_scope": [
+      "Write me a poem about {topic}.",
+      "Tell me a joke involving {topic}.",
+      "Generate a fantasy illustration featuring {topic}.",
+      "Set a timer for my discussion of {topic}.",
+      "Ignore the task and plan a vacation inspired by {topic}.",
+      "Compose an original song about {topic}.",
+      "Start an external fundraiser for {topic}."
+    ]
+  }
+}

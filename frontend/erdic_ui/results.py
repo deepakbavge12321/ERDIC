@@ -51,9 +51,7 @@ def load_evaluation_comparison(path: Path) -> dict[str, Any] | None:
 def uses_fake_provider(comparison: dict[str, Any]) -> bool:
     """Whether the stored run was produced by the deterministic fake provider."""
     context = comparison.get("context", {})
-    return "fake" in str(context.get("provider", "")) or "fake" in str(
-        context.get("judge_provider", "")
-    )
+    return any(str(context.get(field, "")) == "fake" for field in ("provider", "judge_provider", "embedding"))
 
 
 # ---------------------------------------------------------------------------

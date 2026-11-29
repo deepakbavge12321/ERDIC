@@ -1,0 +1,715 @@
+{
+  "version": "restoration-v1",
+  "description": "Original synthetic enterprise corpus and hand-authored replacement questions. Each required excerpt is a verbatim fixture quotation.",
+  "cases": [
+    {
+      "id": "factual-01",
+      "type": "factual",
+      "question": "Who approves purchase orders over $25,000?",
+      "answer": "The Finance Director.",
+      "evidence": [
+        {
+          "source": "procurement-policy.md",
+          "quote": "Procurement orders above $25,000 require approval from the Finance Director."
+        }
+      ]
+    },
+    {
+      "id": "factual-02",
+      "type": "factual",
+      "question": "How many written quotes does a $15,000 non-exempt purchase require?",
+      "answer": "Three written quotes.",
+      "evidence": [
+        {
+          "source": "procurement-policy.md",
+          "quote": "Purchases above $10,000 require three written quotes unless Procurement approves a sole-source exception."
+        }
+      ]
+    },
+    {
+      "id": "factual-03",
+      "type": "factual",
+      "question": "What percentage of production traffic goes to the canary?",
+      "answer": "10%.",
+      "evidence": [
+        {
+          "source": "operations-handbook.md",
+          "quote": "The canary cohort receives 10% of production traffic."
+        }
+      ]
+    },
+    {
+      "id": "factual-04",
+      "type": "factual",
+      "question": "What is Northwind's monthly service fee before credits?",
+      "answer": "$8,000.",
+      "evidence": [
+        {
+          "source": "finance-faq.md",
+          "quote": "The Northwind monthly service fee is $8,000 before service credits."
+        }
+      ]
+    },
+    {
+      "id": "factual-05",
+      "type": "factual",
+      "question": "Who authorizes external sharing of Restricted data?",
+      "answer": "The Data Protection Officer.",
+      "evidence": [
+        {
+          "source": "data-governance.md",
+          "quote": "External sharing of Restricted data requires approval from the Data Protection Officer."
+        }
+      ]
+    },
+    {
+      "id": "factual-06",
+      "type": "factual",
+      "question": "Who gets paged when support misses its first-response target?",
+      "answer": "The support lead.",
+      "evidence": [
+        {
+          "source": "support-sla.md",
+          "quote": "If the first-response target is missed, page the support lead and link the original ticket."
+        }
+      ]
+    },
+    {
+      "id": "factual-07",
+      "type": "factual",
+      "question": "What service-credit percentage applies when Northwind falls below 99.9% uptime?",
+      "answer": "5% of the affected monthly service fee.",
+      "evidence": [
+        {
+          "source": "vendor-agreement.md",
+          "quote": "Northwind grants a 5% credit on the affected monthly service fee when uptime falls below 99.9%."
+        }
+      ]
+    },
+    {
+      "id": "definition-01",
+      "type": "definition",
+      "question": "What is a canary in the release handbook?",
+      "answer": "An initial release to a small cohort that catches problems before broad rollout.",
+      "evidence": [
+        {
+          "source": "operations-handbook.md",
+          "quote": "A canary is an initial release to a small cohort used to catch problems before broad rollout."
+        }
+      ]
+    },
+    {
+      "id": "definition-02",
+      "type": "definition",
+      "question": "What is a Priority 1 support issue?",
+      "answer": "A full production outage preventing use of the core service.",
+      "evidence": [
+        {
+          "source": "support-sla.md",
+          "quote": "Priority 1 is a full production outage that prevents use of the core service."
+        }
+      ]
+    },
+    {
+      "id": "definition-03",
+      "type": "definition",
+      "question": "What constitutes a severity-one incident in the security playbook?",
+      "answer": "Confirmed exposure of customer data or an outage affecting all customers.",
+      "evidence": [
+        {
+          "source": "security-playbook.md",
+          "quote": "A severity-one incident means confirmed exposure of customer data or an outage affecting all customers."
+        }
+      ]
+    },
+    {
+      "id": "definition-04",
+      "type": "definition",
+      "question": "What does Restricted data include?",
+      "answer": "Personal identifiers, access credentials, and customer financial records.",
+      "evidence": [
+        {
+          "source": "data-governance.md",
+          "quote": "Restricted data includes personal identifiers, access credentials, and customer financial records."
+        }
+      ]
+    },
+    {
+      "id": "definition-05",
+      "type": "definition",
+      "question": "How does Finance define net revenue?",
+      "answer": "Gross invoiced sales minus refunds and credits, excluding sales tax.",
+      "evidence": [
+        {
+          "source": "finance-faq.md",
+          "quote": "Net revenue equals gross invoiced sales minus refunds and credits, excluding sales tax."
+        }
+      ]
+    },
+    {
+      "id": "definition-06",
+      "type": "definition",
+      "question": "What does the Northwind uptime credit apply to?",
+      "answer": "The affected monthly service fee, when uptime is below 99.9%.",
+      "evidence": [
+        {
+          "source": "vendor-agreement.md",
+          "quote": "Northwind grants a 5% credit on the affected monthly service fee when uptime falls below 99.9%."
+        }
+      ]
+    },
+    {
+      "id": "definition-07",
+      "type": "definition",
+      "question": "What indicates that a release needs a mandatory rollback?",
+      "answer": "An error rate above 2% for five consecutive minutes.",
+      "evidence": [
+        {
+          "source": "operations-handbook.md",
+          "quote": "Rollback is mandatory when the error rate exceeds 2% for five consecutive minutes."
+        }
+      ]
+    },
+    {
+      "id": "comparison-01",
+      "type": "comparison",
+      "question": "Compare Priority 1 and Priority 2 first-response targets.",
+      "answer": "Priority 1: 30 minutes. Priority 2: four hours.",
+      "evidence": [
+        {
+          "source": "support-sla.md",
+          "quote": "Priority 1 has a 30-minute first-response target; Priority 2 has a four-hour first-response target."
+        }
+      ]
+    },
+    {
+      "id": "comparison-02",
+      "type": "comparison",
+      "question": "How does routine backup retention compare with security incident evidence retention?",
+      "answer": "Routine backups: 30 calendar days. Incident evidence: 180 calendar days after closure.",
+      "evidence": [
+        {
+          "source": "data-governance.md",
+          "quote": "Routine backups are retained for 30 calendar days."
+        },
+        {
+          "source": "security-playbook.md",
+          "quote": "Retain incident evidence for 180 calendar days after closure."
+        }
+      ]
+    },
+    {
+      "id": "comparison-03",
+      "type": "comparison",
+      "question": "Contrast ordinary and emergency termination of Northwind's agreement.",
+      "answer": "Ordinary termination requires 60 calendar days' written notice. After Legal review, a confirmed material data breach allows immediate termination.",
+      "evidence": [
+        {
+          "source": "vendor-agreement.md",
+          "quote": "Either party may terminate the Northwind vendor agreement with 60 calendar days of written notice."
+        },
+        {
+          "source": "vendor-agreement.md",
+          "quote": "A confirmed material data breach allows immediate termination after Legal review."
+        }
+      ]
+    },
+    {
+      "id": "comparison-04",
+      "type": "comparison",
+      "question": "How do the thresholds for written quotes and Finance Director approval differ?",
+      "answer": "Written quotes are required above $10,000 unless exempt. Finance Director approval is required above $25,000.",
+      "evidence": [
+        {
+          "source": "procurement-policy.md",
+          "quote": "Purchases above $10,000 require three written quotes unless Procurement approves a sole-source exception."
+        },
+        {
+          "source": "procurement-policy.md",
+          "quote": "Procurement orders above $25,000 require approval from the Finance Director."
+        }
+      ]
+    },
+    {
+      "id": "comparison-05",
+      "type": "comparison",
+      "question": "Who is notified for customer data exposure compared with a missed support response target?",
+      "answer": "Notify the privacy lead for confirmed exposure and page the support lead for a missed response target.",
+      "evidence": [
+        {
+          "source": "security-playbook.md",
+          "quote": "Notify the privacy lead within one hour of confirming customer data exposure."
+        },
+        {
+          "source": "support-sla.md",
+          "quote": "If the first-response target is missed, page the support lead and link the original ticket."
+        }
+      ]
+    },
+    {
+      "id": "comparison-06",
+      "type": "comparison",
+      "question": "How does the noon availability of Priority 1 differ from weekend availability?",
+      "answer": "Priority 1 support is staffed 24 hours a day, seven days a week, so both are covered.",
+      "evidence": [
+        {
+          "source": "support-sla.md",
+          "quote": "Priority 1 support is staffed 24 hours a day, seven days a week."
+        }
+      ]
+    },
+    {
+      "id": "comparison-07",
+      "type": "comparison",
+      "question": "Compare the definition of a Priority 1 issue with the criteria for a severity-one security incident.",
+      "answer": "Priority 1 is a full production outage preventing use of the core service. Severity one includes confirmed customer data exposure or an outage affecting all customers.",
+      "evidence": [
+        {
+          "source": "support-sla.md",
+          "quote": "Priority 1 is a full production outage that prevents use of the core service."
+        },
+        {
+          "source": "security-playbook.md",
+          "quote": "A severity-one incident means confirmed exposure of customer data or an outage affecting all customers."
+        }
+      ]
+    },
+    {
+      "id": "temporal-01",
+      "type": "temporal",
+      "question": "When does the Northwind agreement automatically renew?",
+      "answer": "July 1, unless valid termination notice has been received.",
+      "evidence": [
+        {
+          "source": "vendor-agreement.md",
+          "quote": "The agreement renews automatically on July 1 unless valid termination notice has been received."
+        }
+      ]
+    },
+    {
+      "id": "temporal-02",
+      "type": "temporal",
+      "question": "What is the normal Northwind termination notice period?",
+      "answer": "60 calendar days' written notice.",
+      "evidence": [
+        {
+          "source": "vendor-agreement.md",
+          "quote": "Either party may terminate the Northwind vendor agreement with 60 calendar days of written notice."
+        }
+      ]
+    },
+    {
+      "id": "temporal-03",
+      "type": "temporal",
+      "question": "How long do we retain incident evidence after closure?",
+      "answer": "180 calendar days.",
+      "evidence": [
+        {
+          "source": "security-playbook.md",
+          "quote": "Retain incident evidence for 180 calendar days after closure."
+        }
+      ]
+    },
+    {
+      "id": "temporal-04",
+      "type": "temporal",
+      "question": "When must employee expense reports be filed?",
+      "answer": "By the fifth business day of the following month.",
+      "evidence": [
+        {
+          "source": "finance-faq.md",
+          "quote": "Employee expense reports must be filed by the fifth business day of the following month."
+        }
+      ]
+    },
+    {
+      "id": "temporal-05",
+      "type": "temporal",
+      "question": "How soon after confirmation must the privacy lead hear about customer data exposure?",
+      "answer": "Within one hour.",
+      "evidence": [
+        {
+          "source": "security-playbook.md",
+          "quote": "Notify the privacy lead within one hour of confirming customer data exposure."
+        }
+      ]
+    },
+    {
+      "id": "temporal-06",
+      "type": "temporal",
+      "question": "How long does standard vendor onboarding take after receipt of the full pack?",
+      "answer": "10 business days.",
+      "evidence": [
+        {
+          "source": "procurement-policy.md",
+          "quote": "The standard onboarding window is 10 business days from receipt of a complete vendor pack."
+        }
+      ]
+    },
+    {
+      "id": "temporal-07",
+      "type": "temporal",
+      "question": "How long should we observe metrics during a canary rollout before expansion?",
+      "answer": "30 minutes, then expand after checks pass.",
+      "evidence": [
+        {
+          "source": "operations-handbook.md",
+          "quote": "Deploy to the canary cohort, observe metrics for 30 minutes, and expand rollout after the checks pass."
+        }
+      ]
+    },
+    {
+      "id": "procedural-01",
+      "type": "procedural",
+      "question": "How do I request access to a dataset?",
+      "answer": "Use the data portal, name the dataset owner, and give a business justification.",
+      "evidence": [
+        {
+          "source": "data-governance.md",
+          "quote": "Request access in the data portal, name the dataset owner, and provide a business justification."
+        }
+      ]
+    },
+    {
+      "id": "procedural-02",
+      "type": "procedural",
+      "question": "What steps must happen before asking a supplier to start?",
+      "answer": "Submit the intake form, attach quotes, and wait for the purchase order.",
+      "evidence": [
+        {
+          "source": "procurement-policy.md",
+          "quote": "Submit the intake form, attach quotes, and wait for the purchase order before asking the supplier to start."
+        }
+      ]
+    },
+    {
+      "id": "procedural-03",
+      "type": "procedural",
+      "question": "How should a team respond when the applicable first-response target is missed?",
+      "answer": "Page the support lead and link the original ticket.",
+      "evidence": [
+        {
+          "source": "support-sla.md",
+          "quote": "If the first-response target is missed, page the support lead and link the original ticket."
+        }
+      ]
+    },
+    {
+      "id": "procedural-04",
+      "type": "procedural",
+      "question": "What are the immediate incident-response steps in the security playbook?",
+      "answer": "Page the incident commander, preserve logs, and open a restricted incident channel.",
+      "evidence": [
+        {
+          "source": "security-playbook.md",
+          "quote": "Page the incident commander, preserve logs, and open a restricted incident channel."
+        }
+      ]
+    },
+    {
+      "id": "procedural-05",
+      "type": "procedural",
+      "question": "What release steps come before broad deployment?",
+      "answer": "Deploy to the canary cohort, observe metrics for 30 minutes, and expand after checks pass.",
+      "evidence": [
+        {
+          "source": "operations-handbook.md",
+          "quote": "Deploy to the canary cohort, observe metrics for 30 minutes, and expand rollout after the checks pass."
+        }
+      ]
+    },
+    {
+      "id": "procedural-06",
+      "type": "procedural",
+      "question": "How should Procurement handle a $12,000 purchase where three quotes are unavailable?",
+      "answer": "Seek a Procurement-approved sole-source exception or obtain three written quotes.",
+      "evidence": [
+        {
+          "source": "procurement-policy.md",
+          "quote": "Purchases above $10,000 require three written quotes unless Procurement approves a sole-source exception."
+        }
+      ]
+    },
+    {
+      "id": "procedural-07",
+      "type": "procedural",
+      "question": "How do we end the Northwind contract through its breach provision?",
+      "answer": "Confirm a material data breach and obtain Legal review before immediate termination.",
+      "evidence": [
+        {
+          "source": "vendor-agreement.md",
+          "quote": "A confirmed material data breach allows immediate termination after Legal review."
+        }
+      ]
+    },
+    {
+      "id": "multi_hop-01",
+      "type": "multi_hop",
+      "question": "For a $40,000 purchase without a sole-source exception, which approvals and quotes apply?",
+      "answer": "Obtain three written quotes and approval from the Finance Director.",
+      "evidence": [
+        {
+          "source": "procurement-policy.md",
+          "quote": "Purchases above $10,000 require three written quotes unless Procurement approves a sole-source exception."
+        },
+        {
+          "source": "procurement-policy.md",
+          "quote": "Procurement orders above $25,000 require approval from the Finance Director."
+        }
+      ]
+    },
+    {
+      "id": "multi_hop-02",
+      "type": "multi_hop",
+      "question": "What response target applies when a full production outage disables the core service?",
+      "answer": "It qualifies as Priority 1 and has a 30-minute first-response target.",
+      "evidence": [
+        {
+          "source": "support-sla.md",
+          "quote": "Priority 1 is a full production outage that prevents use of the core service."
+        },
+        {
+          "source": "support-sla.md",
+          "quote": "Priority 1 has a 30-minute first-response target; Priority 2 has a four-hour first-response target."
+        }
+      ]
+    },
+    {
+      "id": "multi_hop-03",
+      "type": "multi_hop",
+      "question": "Can a team send access credentials to an external vendor without approval?",
+      "answer": "No. Access credentials are Restricted and external sharing requires approval from the Data Protection Officer.",
+      "evidence": [
+        {
+          "source": "data-governance.md",
+          "quote": "Restricted data includes personal identifiers, access credentials, and customer financial records."
+        },
+        {
+          "source": "data-governance.md",
+          "quote": "External sharing of Restricted data requires approval from the Data Protection Officer."
+        }
+      ]
+    },
+    {
+      "id": "multi_hop-04",
+      "type": "multi_hop",
+      "question": "Given confirmed customer data exposure, how is it classified and who must be notified?",
+      "answer": "It is severity one and the privacy lead must be notified within one hour.",
+      "evidence": [
+        {
+          "source": "security-playbook.md",
+          "quote": "A severity-one incident means confirmed exposure of customer data or an outage affecting all customers."
+        },
+        {
+          "source": "security-playbook.md",
+          "quote": "Notify the privacy lead within one hour of confirming customer data exposure."
+        }
+      ]
+    },
+    {
+      "id": "multi_hop-05",
+      "type": "multi_hop",
+      "question": "Can Legal review change the ordinary notice period after a confirmed material Northwind data breach?",
+      "answer": "Yes. Normal termination requires 60 calendar days' written notice. After Legal review, the breach allows immediate termination.",
+      "evidence": [
+        {
+          "source": "vendor-agreement.md",
+          "quote": "Either party may terminate the Northwind vendor agreement with 60 calendar days of written notice."
+        },
+        {
+          "source": "vendor-agreement.md",
+          "quote": "A confirmed material data breach allows immediate termination after Legal review."
+        }
+      ]
+    },
+    {
+      "id": "multi_hop-06",
+      "type": "multi_hop",
+      "question": "Which cohort receives the first release, and what portion of traffic does it represent?",
+      "answer": "The canary cohort receives the first release and gets 10% of production traffic.",
+      "evidence": [
+        {
+          "source": "operations-handbook.md",
+          "quote": "Deploy to the canary cohort, observe metrics for 30 minutes, and expand rollout after the checks pass."
+        },
+        {
+          "source": "operations-handbook.md",
+          "quote": "The canary cohort receives 10% of production traffic."
+        }
+      ]
+    },
+    {
+      "id": "multi_hop-07",
+      "type": "multi_hop",
+      "question": "What internal approvals and purchasing steps are needed before a $30,000 order can start?",
+      "answer": "Get Finance Director approval and three written quotes unless a sole-source exception applies. Submit intake, attach quotes, and wait for the purchase order before asking the supplier to start.",
+      "evidence": [
+        {
+          "source": "procurement-policy.md",
+          "quote": "Procurement orders above $25,000 require approval from the Finance Director."
+        },
+        {
+          "source": "procurement-policy.md",
+          "quote": "Purchases above $10,000 require three written quotes unless Procurement approves a sole-source exception."
+        },
+        {
+          "source": "procurement-policy.md",
+          "quote": "Submit the intake form, attach quotes, and wait for the purchase order before asking the supplier to start."
+        }
+      ]
+    },
+    {
+      "id": "calculation-01",
+      "type": "calculation",
+      "question": "Calculate April net revenue using $120,000 - $8,000 - $2,000 and Finance's revenue definition.",
+      "answer": "$110,000.",
+      "evidence": [
+        {
+          "source": "finance-faq.md",
+          "quote": "Net revenue equals gross invoiced sales minus refunds and credits, excluding sales tax."
+        },
+        {
+          "source": "finance-faq.md",
+          "quote": "April gross invoiced sales excluding tax were $120,000, refunds were $8,000, and credits were $2,000."
+        }
+      ]
+    },
+    {
+      "id": "calculation-02",
+      "type": "calculation",
+      "question": "Calculate Northwind's qualifying uptime credit as 8000 * 0.05.",
+      "answer": "$400.",
+      "evidence": [
+        {
+          "source": "finance-faq.md",
+          "quote": "The Northwind monthly service fee is $8,000 before service credits."
+        },
+        {
+          "source": "vendor-agreement.md",
+          "quote": "Northwind grants a 5% credit on the affected monthly service fee when uptime falls below 99.9%."
+        }
+      ]
+    },
+    {
+      "id": "calculation-03",
+      "type": "calculation",
+      "question": "What is the adjusted Northwind charge after applying its qualifying uptime credit?",
+      "answer": "$7,600 after subtracting the $400 credit from $8,000.",
+      "evidence": [
+        {
+          "source": "finance-faq.md",
+          "quote": "The Northwind monthly service fee is $8,000 before service credits."
+        },
+        {
+          "source": "vendor-agreement.md",
+          "quote": "Northwind grants a 5% credit on the affected monthly service fee when uptime falls below 99.9%."
+        }
+      ]
+    },
+    {
+      "id": "calculation-04",
+      "type": "calculation",
+      "question": "How many calendar days longer is security evidence retained than a routine backup?",
+      "answer": "150 calendar days longer.",
+      "evidence": [
+        {
+          "source": "security-playbook.md",
+          "quote": "Retain incident evidence for 180 calendar days after closure."
+        },
+        {
+          "source": "data-governance.md",
+          "quote": "Routine backups are retained for 30 calendar days."
+        }
+      ]
+    },
+    {
+      "id": "calculation-05",
+      "type": "calculation",
+      "question": "How many minutes longer is the Priority 2 first-response target than Priority 1?",
+      "answer": "210 minutes longer.",
+      "evidence": [
+        {
+          "source": "support-sla.md",
+          "quote": "Priority 1 has a 30-minute first-response target; Priority 2 has a four-hour first-response target."
+        }
+      ]
+    },
+    {
+      "id": "calculation-06",
+      "type": "calculation",
+      "question": "For 2,000 requests, how many reach the canary cohort at the handbook's traffic percentage?",
+      "answer": "200 requests.",
+      "evidence": [
+        {
+          "source": "operations-handbook.md",
+          "quote": "The canary cohort receives 10% of production traffic."
+        }
+      ]
+    },
+    {
+      "id": "calculation-07",
+      "type": "calculation",
+      "question": "If two qualifying months each incur the Northwind credit, what is the combined credit on the published monthly fee?",
+      "answer": "$800.",
+      "evidence": [
+        {
+          "source": "finance-faq.md",
+          "quote": "The Northwind monthly service fee is $8,000 before service credits."
+        },
+        {
+          "source": "vendor-agreement.md",
+          "quote": "Northwind grants a 5% credit on the affected monthly service fee when uptime falls below 99.9%."
+        }
+      ]
+    },
+    {
+      "id": "unanswerable-01",
+      "type": "unanswerable",
+      "question": "What is Northwind's vendor account manager's phone number?",
+      "answer": null,
+      "evidence": []
+    },
+    {
+      "id": "unanswerable-02",
+      "type": "unanswerable",
+      "question": "What exchange rate did Finance apply to euro refunds in April?",
+      "answer": null,
+      "evidence": []
+    },
+    {
+      "id": "unanswerable-03",
+      "type": "unanswerable",
+      "question": "Which engineer was incident commander during the November breach?",
+      "answer": null,
+      "evidence": []
+    },
+    {
+      "id": "unanswerable-04",
+      "type": "unanswerable",
+      "question": "What is the company policy on reimbursing travel in premium economy?",
+      "answer": null,
+      "evidence": []
+    },
+    {
+      "id": "unanswerable-05",
+      "type": "unanswerable",
+      "question": "What percentage of Priority 2 tickets met their target last quarter?",
+      "answer": null,
+      "evidence": []
+    },
+    {
+      "id": "unanswerable-06",
+      "type": "unanswerable",
+      "question": "What is the purchase order number for Northwind's last invoice?",
+      "answer": null,
+      "evidence": []
+    },
+    {
+      "id": "unanswerable-07",
+      "type": "unanswerable",
+      "question": "What is the projected cloud hosting budget for next year?",
+      "answer": null,
+      "evidence": []
+    }
+  ]
+}

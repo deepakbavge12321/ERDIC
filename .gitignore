@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.mypy-local/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+artifacts/
+uploads/
+mlruns/
+mlflow.db
+build/
+dist/

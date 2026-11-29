@@ -1,0 +1,82 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_PASSWORD: ${ERDIC_DB_ADMIN_PASSWORD:-erdic-local-admin}
+      ERDIC_DB_PASSWORD: ${ERDIC_DB_PASSWORD:-erdic}
+    ports:
+      - "127.0.0.1:${ERDIC_DB_PORT:-5433}:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./scripts/init-postgres.sh:/docker-entrypoint-initdb.d/10-erdic.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d erdic"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  api:
+    build:
+      context: .
+      args:
+        EXTRAS: ${ERDIC_API_EXTRAS:-}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ERDIC_DATABASE_URL: ${ERDIC_DOCKER_DATABASE_URL:-postgresql+psycopg://erdic:${ERDIC_DB_PASSWORD:-erdic}@db:5432/erdic}
+      ERDIC_TEST_DATABASE_URL: ${ERDIC_DOCKER_TEST_DATABASE_URL:-postgresql+psycopg://erdic:${ERDIC_DB_PASSWORD:-erdic}@db:5432/erdic_test}
+      ERDIC_API_KEYS: ${ERDIC_API_KEYS:-erdic-local-demo}
+      ERDIC_UPLOAD_DIR: /data/uploads
+      ERDIC_MLFLOW_TRACKING_URI: ${ERDIC_MLFLOW_TRACKING_URI:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${ERDIC_API_PORT:-8000}:8000"
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/ready', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      ERDIC_UI_BACKEND_URL: http://api:8000
+      ERDIC_UI_API_KEY: ${ERDIC_API_KEYS:-erdic-local-demo}
+      ERDIC_UI_MLFLOW_TRACKING_URI: http://mlflow:5000
+    ports:
+      - "127.0.0.1:${ERDIC_UI_PORT:-8501}:8501"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      api:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.10.1
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", "--backend-store-uri", "sqlite:////data/mlflow.db", "--artifacts-destination", "/data/artifacts", "--allowed-hosts", "mlflow:5000,127.0.0.1:*,localhost:*"]
+    ports:
+      - "127.0.0.1:${ERDIC_MLFLOW_PORT:-5001}:5000"
+    volumes:
+      - mlflow:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  postgres:
+  uploads:
+  mlflow:
