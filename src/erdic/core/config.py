@@ -115,6 +115,8 @@ class JudgeSettings(BaseSettings):
             values.setdefault("llm_api_key", SecretStr(""))
             values.setdefault("llm_base_url", "")
             values.setdefault("llm_model", "")
+        if self.base_url is not None and self.base_url != settings.llm_base_url:
+            values.setdefault("llm_api_key", SecretStr(""))
         return Settings.model_validate({**settings.model_dump(), **values})
 
 

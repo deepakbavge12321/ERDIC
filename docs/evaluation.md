@@ -41,7 +41,7 @@ export ERDIC_MLFLOW_TRACKING_URI=http://127.0.0.1:5001
 python -m evaluation.run --external-judges --repeat 2
 ```
 
-Set `ERDIC_JUDGE_BASE_URL` for a compatible endpoint. Judge settings inherit the generator configuration by default. Choosing another provider resets the inherited model, credentials, and endpoint. RAGAS faithfulness and DeepEval faithfulness and answer relevancy are separate metric columns. MLflow records measured aggregates, configuration provenance, and the three report files. If calling a remote judge, the provider receives the chosen evidence and responses. Run the benchmark over data that the provider is authorized to receive.
+Set `ERDIC_JUDGE_BASE_URL` for a compatible endpoint. Judge settings inherit the generator configuration by default. Choosing another provider resets the inherited model, credentials, and endpoint. A separate endpoint uses its own API key. RAGAS faithfulness and DeepEval faithfulness and answer relevancy are separate metric columns. MLflow records measured aggregates, configuration provenance, and the three report files. If calling a remote judge, the provider receives the chosen evidence and responses. Run the benchmark over data that the provider is authorized to receive.
 
 ## Historical claims
 

@@ -7,7 +7,7 @@ import pytest
 from pydantic import SecretStr, ValidationError
 
 from erdic.agents.workflow import research
-from erdic.core.config import Settings, postgres_url
+from erdic.core.config import JudgeSettings, Settings, postgres_url
 from erdic.core.errors import ProviderError
 from erdic.embeddings.providers import FakeEmbeddings
 from erdic.generation.contracts import (
@@ -50,6 +50,15 @@ def test_rrf_rewards_consensus_and_keeps_raw_scores():
     fused = reciprocal_rank_fusion([alone, consensus, keyword], bm25, 0.65, 0.35, 60)
     assert fused[0].id == consensus.id and fused[0].scores == {"dense": 1.0, "bm25": 12, "rrf": 1 / 62}
     assert reciprocal_rank_fusion([alone], bm25, 0, 1, 60)[0].id == keyword.id
+
+
+def test_standalone_judge_endpoint_requires_its_own_key():
+    settings = Settings(_env_file=None, llm_provider="openai", llm_model="generator",
+                        llm_base_url="https://generator.example/v1", llm_api_key=SecretStr("generator-token"))
+    assert JudgeSettings(_env_file=None).apply(settings).llm_api_key.get_secret_value() == "generator-token"
+    judge = JudgeSettings(_env_file=None, base_url="https://judge.example/v1").apply(settings)
+    assert judge.llm_base_url == "https://judge.example/v1"
+    assert not judge.llm_api_key.get_secret_value()
 
 
 def test_inline_validators_require_ids_quotes_and_markers():
